@@ -15,6 +15,7 @@ const de: Record<string, string> = {
   Organization: 'Organisation', Period: 'Zeitraum', Technologies: 'Technologien', 'Project Evidence': 'Projektnachweise',
   'View GitHub Repository': 'GitHub-Repository ansehen', 'Watch Project Demo': 'Projektdemo ansehen',
   'Read Technical Report': 'Technischen Bericht lesen', 'View Publication': 'Publikation ansehen',
+  'Explore Experiment Results': 'Versuchsergebnisse ansehen',
   'Ask About This Project': 'Frage zu diesem Projekt stellen',
   'Working Screens': 'Anwendungsansichten',
   'Phone Condition Assessment Interface': 'Benutzeroberfläche zur Smartphone-Zustandsbewertung',

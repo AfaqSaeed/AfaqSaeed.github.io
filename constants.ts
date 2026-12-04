@@ -12,6 +12,16 @@ export const PROFILE = {
 
 export const PROJECTS: Project[] = [
   {
+    id: 'assembly-vision',
+    title: 'AssemblyVision',
+    shortDescription: 'Evaluates how frame sampling, hand guidance, and local vision-language models affect action recognition in toy assembly videos.',
+    overview: 'AssemblyVision uses Assembly101 recordings to study fine-grained action recognition. The pipeline aligns video frames with reference annotations, samples visual evidence, runs local vision-language models, and compares their outputs against the reference timeline.',
+    problem: 'A tool can be visible without being used. Recognizing actions such as picking up, putting down, and using a tool depends on capturing the right moments and showing enough context around the hands and objects.',
+    technologies: ['Vision-Language Models', 'Computer Vision', 'Assembly101', 'Qwen3-VL', 'Gemma 3', 'Ollama'],
+    imageUrl: '/assembly-vision/media/review/first-13s-landmarks-results-poster.jpg',
+    resultsUrl: '/assembly-vision/index.html',
+  },
+  {
     id: 'vw-generative-video-evaluation',
     title: 'Perception-Centric Evaluation of Generative Multi-View Video',
     shortDescription: 'Built an evaluation framework for AI-generated multi-camera driving videos, measuring semantic, temporal and cross-view consistency to assess whether synthetic data is reliable for perception and Vision-Language-Action training.',

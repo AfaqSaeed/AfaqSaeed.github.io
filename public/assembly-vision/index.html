@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AssemblyVision experiment videos and local action recognition results.">
+  <title>Experiment Results · AssemblyVision</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="results.css">
+  <script src="results.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../">← Back to Portfolio</a>
+      <a href="PROGRESS.md">Experiment log</a>
+    </div>
+  </header>
+  <main id="top" class="wrap">
+    <div class="hero">
+      <h1>AssemblyVision experiment results</h1>
+      <p>Review the Assembly101 clips from timestamp alignment through local model inference.</p>
+    </div>
+    <nav aria-label="Result sections">
+      <a href="#alignment">Alignment</a>
+      <a href="#sampling">Sampling</a>
+      <a href="#hands">Hand guidance</a>
+      <a href="#models">Models</a>
+      <a href="#prompts">Prompts</a>
+      <a href="#temporal">Frame count</a>
+      <a href="#timeline">Full timeline</a>
+    </nav>
+
+    <section id="alignment" aria-labelledby="alignment-title">
+      <h2 id="alignment-title">Video and annotation alignment</h2>
+      <dl class="experiment-notes">
+        <div>
+          <dt>What we checked</dt>
+          <dd>We started with one recording and expanded to ten, all from the same fixed RGB view. Seven are for development and three are held out. We verified decoding and checked the coarse and fine annotation labels and their time bounds.</dd>
+        </div>
+        <div>
+          <dt>How we aligned it</dt>
+          <dd>Video frames use decoded presentation timestamps at 60 fps. Action frame indices are converted using the dataset’s 30 fps annotation clock. Hand landmarks use a separate pose clock. The clap in the preview provides a visible event to compare with all three.</dd>
+        </div>
+        <div>
+          <dt>What to look for</dt>
+          <dd>Watch the label change around the clap at 5.3 s and check whether the landmarks follow the hands. The corrected pose preview selects exact source frames and verifies their timestamps. A matching timestamp still leaves room for spatial errors in the pose estimates.</dd>
+        </div>
+      </dl>
+        <div class="videos">
+        <article class="video-card">
+          <video controls playsinline preload="none" aria-label="Fine action labels and hand landmarks" poster="media/review/first-13s-landmarks-results-poster.jpg" src="media/review/first-13s-landmarks.mp4"></video>
+          <div class="video-info">
+            <h3>Fine action labels and hand landmarks</h3>
+            <p>9011-a01 · 13-second alignment preview</p>
+            <div class="video-links"><a href="media/review/first-13s-landmarks.mp4">Open MP4</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="sampling" aria-labelledby="sampling-title">
+      <h2 id="sampling-title">Frame selection</h2>
+      <dl class="experiment-notes">
+        <div>
+          <dt>What changed</dt>
+          <dd>Uniform samples evenly spaced timestamps. Frame differencing highlights pixels that change between frames. MOG2 estimates a changing background and highlights foreground. Farnebäck optical flow estimates pixel displacement. The motion methods score the full frame.</dd>
+        </div>
+        <div>
+          <dt>How we compared them</dt>
+          <dd>In the first-minute pilot, each method selected four images per four-second window from the same ten recordings. A fine action interval counted as covered when at least one sampled frame fell inside it. The annotation intervals were read after sampling.</dd>
+        </div>
+        <div>
+          <dt>What we found</dt>
+          <dd>On the held-out portion of that pilot, uniform covered 84 of 142 fine intervals, frame differencing 91, MOG2 97, and optical flow 93. On development footage, uniform led with 164 of 216. Coverage measures how often a method sampled during an action. The frame may still obscure the tool or the contact point.</dd>
+        </div>
+      </dl>
+        <div class="videos">
+        <article class="video-card">
+          <video controls playsinline preload="none" aria-label="Full-frame motion maps" poster="media/review/first-13s-motion-full-frame-results-poster.jpg" src="media/review/first-13s-motion-full-frame.mp4"></video>
+          <div class="video-info">
+            <h3>Full-frame motion maps</h3>
+            <p>Frame differencing · MOG2 · optical flow</p>
+            <div class="video-links"><a href="media/review/first-13s-motion-full-frame.mp4">Open MP4</a></div>
+          </div>
+        </article>
+        <article class="video-card">
+          <video controls playsinline preload="none" aria-label="Selected timestamps" poster="media/review/first-13s-sampling-overlay-results-poster.jpg" src="media/review/first-13s-sampling-overlay.mp4"></video>
+          <div class="video-info">
+            <h3>Selected timestamps</h3>
+            <p>Four methods shown against the same clip</p>
+            <div class="video-links"><a href="media/review/first-13s-sampling-overlay.mp4">Open MP4</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="hands" aria-labelledby="hands-title">
+      <h2 id="hands-title">Hand guidance</h2>
+      <dl class="experiment-notes">
+        <div>
+          <dt>What changed</dt>
+          <dd>We tried RGB-only skin-color proposals using YCrCb, then tested dataset-assisted variants. The crop keeps the union of the hand boxes plus padding. The cyan outlines and translucent masks preserve the full image. The masks combine color with pose boxes or a landmark hull.</dd>
+        </div>
+        <div>
+          <dt>How we compared them</dt>
+          <dd>The Qwen review holds timestamps, image size, and prompt fixed across plain frames, padded outlines, and the two mask variants. We ran the comparison on three development recordings and show the two expanded recordings here.</dd>
+        </div>
+        <div>
+          <dt>What we found</dt>
+          <dd>On 9012-b06d the masks generally followed the sampled hands, but Qwen 4B still called the object a power drill or driver in the wheel-work window. On 9016-b06a some boxes landed on the table while the visible hands were elsewhere. The videos show both failure modes.</dd>
+        </div>
+      </dl>
+        <div class="videos">
+        <article class="video-card">
+          <video controls playsinline preload="none" aria-label="Hand mask methods" poster="media/review/hand-mask-methods/review-results-poster.jpg" src="media/review/hand-mask-methods/review.mp4"></video>
+          <div class="video-info">
+            <h3>Hand mask methods</h3>
+            <p>Full-frame color and four pose-assisted variants</p>
+            <div class="video-links"><a href="media/review/hand-mask-methods/review.mp4">Open MP4</a></div>
+          </div>
+        </article>
+        <article class="video-card">
+          <video controls playsinline preload="none" aria-label="Wheel work" poster="media/vlm_pilot/hand-guidance-expanded/9012-b06d/review-results-poster.jpg" src="media/vlm_pilot/hand-guidance-expanded/9012-b06d/review.mp4"></video>
+          <div class="video-info">
+            <h3>Wheel work</h3>
+            <p>9012-b06d · Qwen 2B and 4B</p>
+            <div class="video-links"><a href="media/vlm_pilot/hand-guidance-expanded/9012-b06d/review.mp4">Open MP4</a> <a href="media/vlm_pilot/hand-guidance-expanded/9012-b06d/answers.md">Text answers</a></div>
+          </div>
+        </article>
+        <article class="video-card">
+          <video controls playsinline preload="none" aria-label="Tilter work" poster="media/vlm_pilot/hand-guidance-expanded/9016-b06a/review-results-poster.jpg" src="media/vlm_pilot/hand-guidance-expanded/9016-b06a/review.mp4"></video>
+          <div class="video-info">
+            <h3>Tilter work</h3>
+            <p>9016-b06a · Qwen 2B and 4B</p>
+            <div class="video-links"><a href="media/vlm_pilot/hand-guidance-expanded/9016-b06a/review.mp4">Open MP4</a> <a href="media/vlm_pilot/hand-guidance-expanded/9016-b06a/answers.md">Text answers</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="models" aria-labelledby="models-title">
+      <h2 id="models-title">Model and input comparisons</h2>
+      <dl class="experiment-notes">
+        <div>
+          <dt>What stayed fixed</dt>
+          <dd>For the short model comparison, Qwen 2B, Qwen 4B, and CPU SmolVLM2 received the same four ordered images and the same short question per example. The selected development clips include actual tool use, pickup, put-down, and idle tools.</dd>
+        </div>
+        <div>
+          <dt>What the answers show</dt>
+          <dd>Both Qwen models named the drill in two of the expanded examples. The models often struggled with the wrench and screwdriver, and all three sometimes inferred use from a tool being nearby. Compare the specific visual cue in each answer with the source and sampled images.</dd>
+        </div>
+        <div>
+          <dt>How to read the input videos</dt>
+          <dd>The uniform, motion-selected, and padded comparison videos show Gemma and Qwen beside the same reference labels. Uniform and motion selection can change which moments are visible. Padding also changes the field of view, so check the image panel before attributing an answer change to the model.</dd>
+        </div>
+      </dl>
+        <div class="videos">
+        <article class="video-card">
+          <video controls playsinline preload="none" aria-label="Matched tool examples" poster="media/vlm_pilot/alternate-tools/short-question-expanded/review-results-poster.jpg" src="media/vlm_pilot/alternate-tools/short-question-expanded/review.mp4"></video>
+          <div class="video-info">
+            <h3>Matched tool examples</h3>
+            <p>Qwen 2B · Qwen 4B · CPU SmolVLM2</p>
+            <div class="video-links"><a href="media/vlm_pilot/alternate-tools/short-question-expanded/review.mp4">Open MP4</a></div>
+          </div>
+        </article>
+        <article class="video-card">
+          <video controls playsinline preload="none" aria-label="Uniform inputs" poster="media/vlm_pilot/alternate-tools/review-uniform-results-poster.jpg" src="media/vlm_pilot/alternate-tools/review-uniform.mp4"></video>
+          <div class="video-info">
+            <h3>Uniform inputs</h3>
+            <p>Gemma and Qwen comparison</p>
+            <div class="video-links"><a href="media/vlm_pilot/alternate-tools/review-uniform.mp4">Open MP4</a></div>
+          </div>
+        </article>
+        <article class="video-card">
+          <video controls playsinline preload="none" aria-label="Motion-selected inputs" poster="media/vlm_pilot/alternate-tools/review-mog2-results-poster.jpg" src="media/vlm_pilot/alternate-tools/review-mog2.mp4"></video>
+          <div class="video-info">
+            <h3>Motion-selected inputs</h3>
+            <p>Gemma and Qwen comparison</p>
+            <div class="video-links"><a href="media/vlm_pilot/alternate-tools/review-mog2.mp4">Open MP4</a></div>
+          </div>
+        </article>
+        <article class="video-card">
+          <video controls playsinline preload="none" aria-label="Padded hand crops" poster="media/vlm_pilot/alternate-tools/review-padded-results-poster.jpg" src="media/vlm_pilot/alternate-tools/review-padded.mp4"></video>
+          <div class="video-info">
+            <h3>Padded hand crops</h3>
+            <p>Gemma and Qwen comparison</p>
+            <div class="video-links"><a href="media/vlm_pilot/alternate-tools/review-padded.mp4">Open MP4</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="prompts" aria-labelledby="prompts-title">
+      <h2 id="prompts-title">Prompt comparisons</h2>
+      <dl class="experiment-notes">
+        <div>
+          <dt>Question first</dt>
+          <dd>The short baseline asks which handheld tool is visible, what the person does with it, and for one visible cue. The next variant adds a general description of take-apart toy vehicle assembly and disassembly. Both models then described work on the toy more directly, but neither clearly identified the screwdriver and wheel action.</dd>
+        </div>
+        <div>
+          <dt>Action choices next</dt>
+          <dd>We added eight choices covering pickup or put-down, repositioning, tightening, two forms of loosening, another tool, no visible assembly, and unknown. The models returned exact labels, so the response became easier to score. Both picked holding or repositioning.</dd>
+        </div>
+        <div>
+          <dt>Then add the hand boxes</dt>
+          <dd>Keeping the actions, timestamps, and prompt fixed, we added padded cyan boxes. Both models kept the same label. Qwen 2B pointed to the drawn box as evidence. The reference marks screwdriver unscrewing during part of this window, which also includes other activity.</dd>
+        </div>
+      </dl>
+        <div class="videos">
+        <article class="video-card">
+          <video controls playsinline preload="none" aria-label="Short question versus toy context" poster="media/vlm_pilot/toy-context/review-results-poster.jpg" src="media/vlm_pilot/toy-context/review.mp4"></video>
+          <div class="video-info">
+            <h3>Short question versus toy context</h3>
+            <p>Qwen 2B and 4B · four plain frames</p>
+            <div class="video-links"><a href="media/vlm_pilot/toy-context/review.mp4">Open MP4</a></div>
+          </div>
+        </article>
+        <article class="video-card">
+          <video controls playsinline preload="none" aria-label="Toy context versus action choices" poster="media/vlm_pilot/toy-action-choices/review-results-poster.jpg" src="media/vlm_pilot/toy-action-choices/review.mp4"></video>
+          <div class="video-info">
+            <h3>Toy context versus action choices</h3>
+            <p>Same frames and models</p>
+            <div class="video-links"><a href="media/vlm_pilot/toy-action-choices/review.mp4">Open MP4</a></div>
+          </div>
+        </article>
+        <article class="video-card">
+          <video controls playsinline preload="none" aria-label="Action choices with hand boxes" poster="media/vlm_pilot/toy-action-hand-boxes/review-results-poster.jpg" src="media/vlm_pilot/toy-action-hand-boxes/review.mp4"></video>
+          <div class="video-info">
+            <h3>Action choices with hand boxes</h3>
+            <p>Plain inputs versus padded cyan boxes</p>
+            <div class="video-links"><a href="media/vlm_pilot/toy-action-hand-boxes/review.mp4">Open MP4</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+
+    <section id="temporal" aria-labelledby="temporal-title">
+      <h2 id="temporal-title">Frame count and hardware</h2>
+      <dl class="experiment-notes">
+        <div>
+          <dt>What changed</dt>
+          <dd>Each run shows the same 8–12 s segment through a different set of plain frames, with the same model, image resolution, and action list. Two frames reuse timestamps from the four-frame run. Six and twenty sample the segment more densely.</dd>
+        </div>
+        <div>
+          <dt>How tokens were counted</dt>
+          <dd>Ollama reports input and generated tokens separately. The 20-frame request used 20,979 input tokens. The exact text by itself reported 299, so about 20,680 input tokens came from the images and their markers.</dd>
+        </div>
+        <div>
+          <dt>How to read time and memory</dt>
+          <dd>These are single request timings, including load when applicable. The two- and four-frame runs requested the same context and showed the same loaded allocation. The 20-frame run had about 38% of its reported allocation in VRAM. Allocation figures describe memory placement.</dd>
+        </div>
+      </dl>
+        <div class="table-wrap">
+        <table>
+          <caption>Plain frames at 448 × 252 on the RTX 3050 Ti Mobile</caption>
+          <thead><tr><th scope="col">Frames</th><th scope="col">Context</th><th scope="col">Input tokens</th><th scope="col">Request time</th></tr></thead>
+          <tbody><tr><th scope="row">2</th><td>5,120</td><td>2,267</td><td>11.88 s</td></tr>
+          <tr><th scope="row">4</th><td>5,120</td><td>4,345</td><td>10.10 s</td></tr>
+          <tr><th scope="row">6</th><td>8,192</td><td>6,425</td><td>31.33 s</td></tr>
+          <tr><th scope="row">20</th><td>24,576</td><td>20,979</td><td>96.95 s</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="timeline" aria-labelledby="timeline-title">
+      <h2 id="timeline-title">Full-recording timeline</h2>
+      <dl class="experiment-notes">
+        <div>
+          <dt>How playback is assembled</dt>
+          <dd>We ran Gemma and Qwen 2B on 280 matching windows across two complete tool recordings. Each window has timestamped uniform frames and saved raw answers. Playback shows the source continuously while the active reference labels and current answer panels update.</dd>
+        </div>
+        <div>
+          <dt>What the run revealed</dt>
+          <dd>The structured question often produced field names or instructions in Qwen’s responses. The timeline exposes where this happened and lets you inspect the exact frames and prompt behavior across the recordings.</dd>
+        </div>
+        <div>
+          <dt>What remains</dt>
+          <dd>This is a development review. Held-out recognition scoring still needs a fixed action vocabulary, a method for reconciling predictions from neighboring windows, and metrics for action labels and event boundaries.</dd>
+        </div>
+      </dl>
+        <div class="videos">
+        <article class="video-card">
+          <video controls playsinline preload="none" aria-label="Full drill and wrench recordings" poster="media/vlm_pilot/alternate-tools/review-gemma-qwen-full-uniform-results-poster.jpg" src="media/vlm_pilot/alternate-tools/review-gemma-qwen-full-uniform.mp4"></video>
+          <div class="video-info">
+            <h3>Full drill and wrench recordings</h3>
+            <p>Gemma and Qwen · 280 inference windows</p>
+            <div class="video-links"><a href="media/vlm_pilot/alternate-tools/review-gemma-qwen-full-uniform.mp4">Open MP4</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <p>Videos are derived from <a href="https://assembly-101.github.io/">Assembly101</a> (Sener et al.), licensed <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. Reviews add sampling markers, overlays, and model outputs.</p>
+    <p>Held-out action recognition scores are pending. <a href="TECHNIQUES.md">Techniques and assumptions</a></p>
+  </footer>
+</body>
+</html>

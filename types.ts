@@ -19,6 +19,7 @@ export interface Project {
   videoUrl?: string;
   githubUrl?: string;
   reportUrl?: string;
+  resultsUrl?: string;
   publicationUrl?: string;
 }
 

@@ -12,7 +12,7 @@ type DetailData = Project | Thesis;
 interface ActionLink {
   label: string;
   url: string;
-  kind: 'github' | 'video' | 'report' | 'publication' | 'contact';
+  kind: 'github' | 'video' | 'report' | 'publication' | 'results' | 'contact';
   external: boolean;
 }
 
@@ -38,6 +38,15 @@ const contactUrlFor = (title: string) =>
 
 const buildActions = (data: DetailData): ActionLink[] => {
   const actions: ActionLink[] = [];
+
+  if (!isThesisData(data) && data.resultsUrl) {
+    actions.push({
+      label: 'Explore Experiment Results',
+      url: data.resultsUrl,
+      kind: 'results',
+      external: true,
+    });
+  }
 
   if (data.githubUrl) {
     actions.push({
