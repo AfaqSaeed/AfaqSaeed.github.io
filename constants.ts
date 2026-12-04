@@ -22,36 +22,6 @@ export const PROJECTS: Project[] = [
     resultsUrl: '/assembly-vision/index.html',
   },
   {
-    id: 'vw-generative-video-evaluation',
-    title: 'Perception-Centric Evaluation of Generative Multi-View Video',
-    shortDescription: 'Built an evaluation framework for AI-generated multi-camera driving videos, measuring semantic, temporal and cross-view consistency to assess whether synthetic data is reliable for perception and Vision-Language-Action training.',
-    overview: 'Generative world models can produce large quantities of synthetic driving video, but visual realism alone does not establish whether the generated data is suitable for autonomous-driving perception. This master\'s thesis at Volkswagen developed a perception-oriented evaluation framework for identifying defects in AI-generated multi-view driving sequences.',
-    problem: 'Generated driving videos may appear realistic while containing temporal flicker, inconsistent objects, incorrect camera relationships or semantic defects that can degrade downstream perception models. The project required evaluation methods that went beyond conventional image-quality metrics.',
-    myRole: [
-      'Designed an evaluation framework for AI-generated multi-view driving video',
-      'Evaluated semantic consistency, temporal coherence and cross-view alignment',
-      'Investigated the effect of generation defects on downstream perception tasks',
-      'Used vision and vision-language representations to analyse generated scenes',
-      'Structured the evaluation around the requirements of perception and VLA training data'
-    ],
-    approach: [
-      'Multi-view and temporal video analysis',
-      'Semantic feature comparison using modern visual representations',
-      'Cross-camera consistency evaluation',
-      'Failure-case categorisation and quantitative benchmarking',
-      'Perception-oriented analysis of synthetic autonomous-driving data'
-    ],
-    results: [
-      'Produced a structured framework for evaluating defects in generated multi-camera video',
-      'Identified failure modes not captured by visual-quality metrics alone',
-      'Connected generative-video evaluation with downstream perception and VLA data requirements'
-    ],
-    technologies: ['PyTorch', 'Generative Video', 'Multi-View Geometry', 'Vision-Language Models', 'CLIP', 'DINO', 'Autonomous Driving'],
-    organization: 'Volkswagen Group',
-    period: 'May 2025 - Feb 2026',
-    imageUrl: '/MasterThesisPhoto.png',
-  },
-  {
     id: '7',
     title: 'Automated Reference-Marker Localisation for Mobile Mapping',
     shortDescription: 'Developed image- and LiDAR-based reference-marker detection for mobile mapping, validating three approaches across approximately 20 test mappings and achieving 2.5 mm marker-centre localisation error.',
@@ -488,7 +458,7 @@ export const THESES: Thesis[] = [
     title: 'Evaluation of Multi-view Video Quality for Autonomous Driving',
     institution: 'Volkswagen AG',
     period: '2025 - 2026',
-    description: 'Developed a perception-centric evaluation framework for AI-generated multi-view camera data, bridging generative AI and real-world autonomous-driving perception.',
+    description: 'Developed a perception-centric framework for evaluating AI-generated multi-camera driving video. The framework evaluates semantic consistency, temporal flicker and cross-camera alignment to identify failures that visual-quality metrics can miss and assess the data’s suitability for perception and Vision-Language-Action training.',
     logoUrl: 'https://upload.wikimedia.org/wikipedia/commons/6/6d/Volkswagen_logo_2019.svg',
     imageUrl: '/MasterThesisPhoto.png',
     keyContributions: [

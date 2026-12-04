@@ -5,7 +5,7 @@ import Section from './components/Section';
 import ProjectCard from './components/ProjectCard';
 import ChatBot from './components/ChatBot';
 import { PROFILE, PROJECTS, EXPERIENCE, SOCIALS, THESES } from './constants';
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter, Navigate, Routes, Route, useLocation } from 'react-router-dom';
 import ProjectDetail from './components/ProjectDetail';
 import { LanguageProvider, LanguageSwitch, useLanguage } from './i18n';
 import { DE_EXPERIENCE, DE_PROFILE, DE_PROJECTS, DE_THESES } from './content.de';
@@ -273,6 +273,7 @@ function App() {
         <ScrollToTop />
         <Routes>
           <Route path="/" element={<PortfolioHome />} />
+          <Route path="/project/vw-generative-video-evaluation" element={<Navigate to="/project/m1" replace />} />
           <Route path="/project/:id" element={<ProjectDetail />} />
         </Routes>
       </BrowserRouter>
